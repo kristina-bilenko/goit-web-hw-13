@@ -1,5 +1,5 @@
 from typing import List
-from urllib.request import Request
+from fastapi import Request
 
 from fastapi import APIRouter, HTTPException, Depends, status, Security, BackgroundTasks
 from fastapi.security import OAuth2PasswordRequestForm, HTTPAuthorizationCredentials, HTTPBearer
