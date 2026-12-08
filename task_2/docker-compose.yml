@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: quotes_postgres_hw13
+    restart: always
+    environment:
+      POSTGRES_DB: quotes_hw13_db
+      POSTGRES_USER: quotes_user
+      POSTGRES_PASSWORD: quotes_password
+    ports:
+      - "5439:5432"
+    volumes:
+      - postgres_hw13_data_new:/var/lib/postgresql/data
+
+volumes:
+  postgres_hw13_data_new:

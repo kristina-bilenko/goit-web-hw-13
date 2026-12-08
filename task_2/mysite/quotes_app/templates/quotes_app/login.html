@@ -1,0 +1,70 @@
+
+{% extends 'quotes_app/base.html' %}
+
+{% block title %}
+    Login - Quotes to Scrape
+{% endblock %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-8">
+
+        <h2>Login</h2>
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">
+                    Username
+                </label>
+                {{ form.username }}
+
+                {% for error in form.username.errors %}
+                    <p class="text-danger">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}">
+                    Password
+                </label>
+                {{ form.password }}
+
+                {% for error in form.password.errors %}
+                    <p class="text-danger">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            {% for error in form.non_field_errors %}
+                <p class="text-danger">{{ error }}</p>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary">
+                Login
+            </button>
+
+            <button type="reset" class="btn btn-secondary">
+                Reset
+            </button>
+
+        </form>
+
+        <div class="small text-center">
+            <a href="{% url 'password_reset' %}" class="text-center">
+                <i>Forgot Password?</i>
+            </a>
+        </div>
+
+        <p class="top10">
+            Not registered?
+            <a href="{% url 'register' %}">Register</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
